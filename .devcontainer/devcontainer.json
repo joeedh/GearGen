@@ -1,0 +1,24 @@
+{
+  "name": "GearGen (Blender + FreeCAD)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "remoteUser": "vscode",
+  "workspaceFolder": "/workspaces/GearGen",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/GearGen,type=bind,consistency=cached",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ],
+      "settings": {
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["tests"]
+      }
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/verify.sh",
+  "features": {}
+}
